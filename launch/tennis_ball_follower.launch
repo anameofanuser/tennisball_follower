@@ -1,0 +1,46 @@
+<launch>
+  <!-- 你需要根据实际情况改这几个topic -->
+  <arg name="bbox_topic" default="/darknet_ros/bounding_boxes"/>
+  <arg name="cmd_vel_topic" default="/cmd_vel"/>
+  <arg name="camera_info_topic" default="/camera/rgb/camera_info"/>
+
+  <node pkg="tennis_ball_follower"
+        type="tennis_ball_follower.py"
+        name="tennis_ball_follower"
+        output="screen">
+
+    <!-- topics -->
+    <param name="bbox_topic" value="$(arg bbox_topic)"/>
+    <param name="cmd_vel_topic" value="$(arg cmd_vel_topic)"/>
+    <param name="camera_info_topic" value="$(arg camera_info_topic)"/>
+    <param name="debug_topic" value="/tennis_ball_follower/debug_text"/>
+
+    <!-- detection -->
+    <param name="target_class" value="sports ball"/>
+    <rosparam param="class_aliases">["sports ball", "sportsball", "tennis_ball", "ball"]</rosparam>
+    <param name="prob_threshold" value="0.50"/>
+
+    <!-- fallback image size if camera_info not received -->
+    <param name="image_width" value="640"/>
+    <param name="image_height" value="480"/>
+
+    <!-- control -->
+    <param name="kp_ang" value="1.2"/>
+    <param name="kp_lin" value="0.25"/>
+    <param name="max_linear" value="0.18"/>
+    <param name="max_angular" value="0.80"/>
+
+    <param name="center_tolerance" value="0.10"/>
+    <param name="target_area_ratio" value="0.06"/>
+    <param name="stop_distance_area_ratio" value="0.08"/>
+
+    <!-- search behavior -->
+    <param name="search_angular" value="0.25"/>
+    <param name="search_linear" value="0.00"/>
+
+    <!-- robustness -->
+    <param name="error_filter_alpha" value="0.30"/>
+    <param name="lost_timeout" value="0.80"/>
+    <param name="cmd_rate_hz" value="10.0"/>
+  </node>
+</launch>
