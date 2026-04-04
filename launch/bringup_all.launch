@@ -1,0 +1,15 @@
+<launch>
+
+  <!-- 启动底盘 -->
+  <include file="$(find limo_base)/launch/limo_base.launch"/>
+
+  <!-- 启动相机 -->
+  <include file="$(find astra_camera)/launch/dabai_u3.launch"/>
+
+  <!-- 启动 YOLO -->
+  <include file="$(find darknet_ros)/launch/yolo_v3_tiny.launch"/>
+
+  <!-- 启动跟球节点 -->
+  <include file="$(find tennis_ball_follower)/launch/tennis_ball_follower.launch"/>
+
+</launch>
